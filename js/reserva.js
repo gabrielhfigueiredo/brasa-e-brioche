@@ -80,7 +80,11 @@ formCadastro.addEventListener('submit', async (e) => {
     email: f.email.value.trim(),
     password: f.senha.value,
     // Esses dados vão para o gatilho do banco, que cria o perfil.
-    options: { data: { nome: f.nome.value.trim(), telefone: f.telefone.value.trim() } },
+    options: {
+      data: { nome: f.nome.value.trim(), telefone: f.telefone.value.trim() },
+      // Depois de clicar no link do e-mail, o cliente volta para esta página.
+      emailRedirectTo: location.href.split('#')[0],
+    },
   });
   botao.disabled = false;
 
