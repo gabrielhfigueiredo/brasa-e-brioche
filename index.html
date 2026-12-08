@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brasa & Brioche | Hamburgueria artesanal</title>
+  <meta name="description" content="Hambúrgueres artesanais de carne, frango, vegetarianos e veganos. Reserve sua mesa online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="aviso">Site fictício criado para estudo. Esta hamburgueria não existe.</div>
+
+  <header class="topo">
+    <div class="container">
+      <a href="#inicio" class="logo">Brasa <span>&</span> Brioche</a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <ul class="menu">
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#onde-estamos">Onde estamos</a></li>
+        <li><a href="reserva.html" class="btn btn-primario btn-pequeno">Reservar mesa</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner rotativo -->
+    <section class="hero" id="inicio" aria-roledescription="carrossel">
+      <div class="slide ativo" style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=1800&auto=format&fit=crop')">
+        <div class="container">
+          <h1>Hambúrguer que resolve a sua <em>fome de verdade</em></h1>
+          <p>Pão brioche feito aqui, carne na brasa e opções de frango, vegetarianas e veganas.</p>
+          <div class="acoes">
+            <a href="#cardapio" class="btn btn-primario">Ver cardápio</a>
+            <a href="reserva.html" class="btn btn-contorno">Fazer reserva</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1800&auto=format&fit=crop')">
+        <div class="container">
+          <h1>Tem burger que você lembra e tem burger que você <em>volta</em></h1>
+          <p>Chame a turma, peça uma porção de fritas e divida a mesa.</p>
+          <div class="acoes">
+            <a href="#cardapio" class="btn btn-primario">Ver cardápio</a>
+            <a href="reserva.html" class="btn btn-contorno">Fazer reserva</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1800&auto=format&fit=crop')">
+        <div class="container">
+          <h1>O tipo de jantar que <em>melhora o sextou</em></h1>
+          <p>Aberto de terça a domingo, a partir das 18h. Sexta e sábado até meia-noite.</p>
+          <div class="acoes">
+            <a href="reserva.html" class="btn btn-primario">Reservar mesa</a>
+            <a href="#onde-estamos" class="btn btn-contorno">Como chegar</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?w=1800&auto=format&fit=crop')">
+        <div class="container">
+          <h1>Veggie e vegano <em>sem cara de "opção"</em></h1>
+          <p>Burgers de grão-de-bico, cogumelos e feijão-preto com o mesmo capricho da casa.</p>
+          <div class="acoes">
+            <a href="#cardapio" class="btn btn-primario">Ver cardápio</a>
+            <a href="reserva.html" class="btn btn-contorno">Fazer reserva</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-controles">
+        <button class="anterior" aria-label="Slide anterior">‹</button>
+        <div class="pontos" aria-hidden="true"></div>
+        <button class="pausar" aria-label="Pausar">❚❚</button>
+        <button class="proximo" aria-label="Próximo slide">›</button>
+      </div>
+    </section>
+
+    <!-- Faixa de informações -->
+    <section class="faixa">
+      <ul class="container">
+        <li><strong>★ 4,8</strong> no Google (1.213 avaliações)</li>
+        <li><strong>R$ 35 a 60</strong> por pessoa</li>
+        <li>Espaço kids · Pet friendly · Wi-Fi</li>
+      </ul>
+    </section>
+
+    <!-- Cardápio (preenchido pelo JavaScript a partir do banco) -->
+    <section class="secao" id="cardapio">
+      <div class="container">
+        <div class="titulo-secao">
+          <small>Feito na brasa</small>
+          <h2>Cardápio</h2>
+          <p>Todos os burgers acompanham batata rústica. Pão brioche da casa, assado todo dia.</p>
+        </div>
+        <div class="abas" role="tablist">
+          <button class="aba ativa" data-categoria="frango" role="tab">🐔 Frango</button>
+          <button class="aba" data-categoria="carne" role="tab">🥩 Carne</button>
+          <button class="aba" data-categoria="vegetariano" role="tab">🧀 Vegetariano</button>
+          <button class="aba" data-categoria="vegano" role="tab">🌱 Vegano</button>
+        </div>
+        <div class="grade" id="grade-cardapio">
+          <p class="mensagem-vazia">Carregando cardápio…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="secao delivery" id="delivery">
+      <div class="container">
+        <div>
+          <h2>Bateu a fome em casa?</h2>
+          <p>Entregamos em toda a Vila Mostarda e bairros vizinhos.</p>
+        </div>
+        <div class="acoes">
+          <a href="#delivery" class="btn btn-primario" title="Link fictício">Pedir no iFood</a>
+          <a href="#delivery" class="btn btn-contorno" title="Link fictício">Pedir pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem somos -->
+    <section class="secao" id="quem-somos">
+      <div class="container dividido">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&auto=format&fit=crop" alt="Salão da Brasa & Brioche" loading="lazy">
+        <div>
+          <div class="titulo-secao" style="text-align:left;margin-bottom:0"><small>Quem somos</small></div>
+          <h2>Da churrasqueira do quintal para a Vila Mostarda</h2>
+          <p>A Brasa & Brioche nasceu em 2016 de um teimoso fim de semana de churrasco em família: alguém sugeriu colocar a carne no pão e nunca mais paramos.</p>
+          <p>Hoje moemos nosso próprio blend, assamos o brioche todas as manhãs e levamos a sério quem não come carne. Nossos burgers vegetarianos e veganos são criados com o mesmo cuidado.</p>
+          <div class="numeros">
+            <div><strong>2016</strong>desde</div>
+            <div><strong>12</strong>burgers no cardápio</div>
+            <div><strong>80</strong>lugares no salão</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamada para reserva -->
+    <section class="secao cta">
+      <div class="container">
+        <h2>Garanta sua mesa</h2>
+        <p>Crie sua conta em 30 segundos e reserve para até 12 pessoas.</p>
+        <a href="reserva.html" class="btn btn-primario">Fazer reserva</a>
+      </div>
+    </section>
+
+    <!-- Onde estamos -->
+    <section class="secao secao-escura" id="onde-estamos">
+      <div class="container">
+        <div class="titulo-secao">
+          <small>Venha nos visitar</small>
+          <h2>Onde estamos</h2>
+        </div>
+        <div class="local">
+          <div class="info-local">
+            <div>
+              <h3>Endereço</h3>
+              <p>Rua das Brasas, 742 · Vila Mostarda<br>São Paulo – SP · CEP 01234-000</p>
+            </div>
+            <div>
+              <h3>Contato</h3>
+              <p>Telefone: (11) 3456-7890<br>WhatsApp: (11) 98765-4321<br>contato@brasaebrioche.com.br</p>
+            </div>
+            <div>
+              <h3>Horário de funcionamento</h3>
+              <table class="horarios">
+                <tr><td>Segunda-feira</td><td>Fechado</td></tr>
+                <tr><td>Terça a quinta</td><td>18h às 23h</td></tr>
+                <tr><td>Sexta e sábado</td><td>18h às 00h</td></tr>
+                <tr><td>Domingo</td><td>18h às 23h</td></tr>
+              </table>
+            </div>
+          </div>
+          <div>
+            <iframe class="mapa" title="Mapa ilustrativo"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6950%2C-23.5700%2C-46.6750%2C-23.5580&amp;layer=mapnik"
+              loading="lazy"></iframe>
+            <p class="mapa-legenda">Mapa ilustrativo. O endereço é fictício.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <a href="#inicio" class="logo">Brasa <span>&</span> Brioche</a>
+      <p>© <span class="ano"></span> Brasa & Brioche · Projeto fictício para estudo · Fotos: Unsplash</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

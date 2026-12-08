@@ -1,0 +1,200 @@
+/* =========================================================
+   Brasa & Brioche — estilos compartilhados pelas 3 páginas
+   ========================================================= */
+:root {
+  --carvao: #17120f;
+  --madeira: #2a1f19;
+  --mostarda: #f2a93b;
+  --ketchup: #c8341e;
+  --creme: #f8f1e5;
+  --texto: #2b2420;
+  --cinza: #8a7f76;
+  --verde: #3f8f4f;
+  --raio: 14px;
+  --sombra: 0 10px 30px rgba(0, 0, 0, .12);
+  --titulo: "Alfa Slab One", Georgia, serif;
+  --corpo: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--corpo); color: var(--texto); background: var(--creme); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.15; }
+.container { width: min(1120px, 92%); margin-inline: auto; }
+.escondido { display: none !important; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block; padding: .8rem 1.5rem; border-radius: 999px; border: 2px solid transparent;
+  font: 700 1rem var(--corpo); text-decoration: none; cursor: pointer; transition: transform .15s, background .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primario { background: var(--mostarda); color: var(--carvao); }
+.btn-primario:hover { background: #ffbd55; }
+.btn-ketchup { background: var(--ketchup); color: #fff; }
+.btn-contorno { border-color: currentColor; background: transparent; color: #fff; }
+.btn-pequeno { padding: .45rem 1rem; font-size: .9rem; }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+
+/* ---------- Aviso + cabeçalho ---------- */
+.aviso { background: var(--mostarda); color: var(--carvao); text-align: center; font-size: .85rem; padding: .35rem 1rem; }
+.topo { position: sticky; top: 0; z-index: 50; background: var(--carvao); color: var(--creme); box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+.topo .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 72px; }
+.logo { font-family: var(--titulo); font-size: 1.45rem; text-decoration: none; color: var(--creme); white-space: nowrap; }
+.logo span { color: var(--mostarda); }
+.menu { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+.menu a { text-decoration: none; font-weight: 500; }
+.menu a:not(.btn):hover { color: var(--mostarda); }
+.menu-toggle { display: none; background: none; border: 0; color: var(--creme); font-size: 1.8rem; cursor: pointer; }
+
+/* ---------- Hero / carrossel ---------- */
+.hero { position: relative; height: min(88vh, 680px); overflow: hidden; background: var(--carvao); color: #fff; }
+.slide {
+  position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; transition: opacity .9s ease;
+  background-size: cover; background-position: center;
+}
+.slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,10,8,.88) 0%, rgba(15,10,8,.55) 55%, rgba(15,10,8,.15) 100%); }
+.slide.ativo { opacity: 1; z-index: 1; }
+.slide .container { position: relative; }
+.slide h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); max-width: 14ch; margin-bottom: 1rem; }
+.slide h1 em { font-style: normal; color: var(--mostarda); }
+.slide p { font-size: 1.2rem; max-width: 40ch; margin-bottom: 2rem; opacity: .9; }
+.slide .acoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-controles { position: absolute; z-index: 2; bottom: 1.5rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .6rem; }
+.hero-controles button {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5);
+  background: rgba(0,0,0,.35); color: #fff; cursor: pointer; font-size: 1rem;
+}
+.hero-controles button:hover { background: var(--mostarda); color: var(--carvao); }
+.pontos { display: flex; gap: .4rem; margin: 0 .4rem; }
+.pontos span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.pontos span.ativo { background: var(--mostarda); }
+
+/* ---------- Faixa de informações ---------- */
+.faixa { background: var(--madeira); color: var(--creme); }
+.faixa ul { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 1.2rem 0; font-weight: 500; }
+.faixa strong { color: var(--mostarda); }
+
+/* ---------- Seções ---------- */
+.secao { padding: 5rem 0; }
+.secao-escura { background: var(--carvao); color: var(--creme); }
+.titulo-secao { text-align: center; margin-bottom: 2.5rem; }
+.titulo-secao small { display: block; color: var(--ketchup); font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin-bottom: .4rem; }
+.secao-escura .titulo-secao small { color: var(--mostarda); }
+.titulo-secao h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.titulo-secao p { color: var(--cinza); max-width: 55ch; margin: .6rem auto 0; }
+
+/* ---------- Cardápio ---------- */
+.abas { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }
+.aba {
+  padding: .6rem 1.3rem; border-radius: 999px; border: 2px solid var(--carvao); background: transparent;
+  font: 700 1rem var(--corpo); cursor: pointer; color: var(--carvao);
+}
+.aba.ativa, .aba:hover { background: var(--carvao); color: var(--mostarda); }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.8rem; }
+.card { background: #fff; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); display: flex; flex-direction: column; transition: transform .2s; }
+.card:hover { transform: translateY(-5px); }
+.card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.card-corpo { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.card h3 { font-size: 1.3rem; }
+.card p { color: #5e544c; font-size: .95rem; flex: 1; }
+.card-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: .4rem; }
+.preco { font-family: var(--titulo); font-size: 1.35rem; color: var(--ketchup); }
+.selo { font-size: .75rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; background: #e6f2e8; color: var(--verde); }
+.mensagem-vazia { text-align: center; color: var(--cinza); grid-column: 1 / -1; }
+
+/* ---------- Delivery ---------- */
+.delivery { background: var(--ketchup); color: #fff; }
+.delivery .container { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.delivery h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+.delivery .acoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Quem somos ---------- */
+.dividido { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+.dividido img { border-radius: var(--raio); box-shadow: var(--sombra); aspect-ratio: 4 / 3; object-fit: cover; }
+.dividido h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+.dividido p + p { margin-top: 1rem; }
+.numeros { display: flex; gap: 2.5rem; margin-top: 2rem; }
+.numeros strong { display: block; font-family: var(--titulo); font-size: 2rem; color: var(--ketchup); }
+
+/* ---------- Chamada para reserva ---------- */
+.cta { text-align: center; background: linear-gradient(rgba(23,18,15,.8), rgba(23,18,15,.8)), url("https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1600&auto=format&fit=crop") center / cover; color: #fff; }
+.cta h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .8rem; }
+.cta p { margin-bottom: 2rem; opacity: .9; }
+
+/* ---------- Onde estamos ---------- */
+.local { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; }
+.info-local { display: grid; gap: 1.6rem; }
+.info-local h3 { font-size: 1.15rem; color: var(--mostarda); margin-bottom: .3rem; }
+.horarios { width: 100%; border-collapse: collapse; }
+.horarios td { padding: .35rem 0; border-bottom: 1px dashed rgba(248,241,229,.2); }
+.horarios td:last-child { text-align: right; }
+.mapa { border: 0; width: 100%; min-height: 380px; height: 100%; border-radius: var(--raio); filter: grayscale(.3); }
+.mapa-legenda { font-size: .8rem; color: var(--cinza); margin-top: .4rem; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: #0e0b09; color: var(--cinza); text-align: center; padding: 2rem 0; font-size: .9rem; }
+.rodape .logo { display: inline-block; margin-bottom: .5rem; }
+
+/* ---------- Formulários (reserva / admin) ---------- */
+.pagina { padding: 3.5rem 0 5rem; min-height: 70vh; }
+.painel { background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); padding: 2rem; }
+.painel h2 { font-size: 1.6rem; margin-bottom: 1.2rem; }
+.auth { max-width: 460px; margin-inline: auto; }
+.auth .abas { margin-bottom: 1.5rem; }
+.form { display: grid; gap: 1rem; }
+.form .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form label { display: grid; gap: .35rem; font-weight: 600; font-size: .92rem; }
+.form input, .form select, .form textarea, .filtros select, .filtros input {
+  font: inherit; padding: .7rem .85rem; border: 1.5px solid #d9cfc2; border-radius: 10px; background: #fffdf9; width: 100%;
+}
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--mostarda); border-color: var(--mostarda); }
+.form textarea { resize: vertical; min-height: 80px; }
+.dica { font-size: .82rem; color: var(--cinza); font-weight: 400; }
+.alerta { padding: .8rem 1rem; border-radius: 10px; font-size: .95rem; }
+.alerta.erro { background: #fde8e4; color: #9b2412; }
+.alerta.ok { background: #e6f2e8; color: #22602f; }
+.area-cliente { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: start; }
+.saudacao { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.saudacao h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.saudacao .acoes { display: flex; gap: .6rem; }
+.btn-escuro { background: var(--carvao); color: var(--creme); }
+
+/* Lista de reservas do cliente */
+.lista-reservas { display: grid; gap: .9rem; list-style: none; }
+.reserva-item { border: 1.5px solid #eee3d5; border-radius: 12px; padding: 1rem 1.1rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.reserva-item strong { font-size: 1.05rem; }
+.reserva-item small { color: var(--cinza); display: block; }
+.status { font-size: .75rem; font-weight: 700; padding: .25rem .65rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.status-pendente { background: #fff2d9; color: #8a5a00; }
+.status-confirmada { background: #e6f2e8; color: #22602f; }
+.status-cancelada { background: #eee; color: #777; }
+.btn-link { background: none; border: 0; color: var(--ketchup); font: 600 .88rem var(--corpo); cursor: pointer; text-decoration: underline; margin-top: .4rem; }
+
+/* Painel admin */
+.filtros { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin-bottom: 1.5rem; }
+.filtros label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.resumo div { background: #fff; border-radius: 12px; padding: 1rem 1.2rem; box-shadow: var(--sombra); }
+.resumo strong { display: block; font-family: var(--titulo); font-size: 1.8rem; color: var(--ketchup); }
+.tabela-wrap { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabela th, .tabela td { text-align: left; padding: .75rem .6rem; border-bottom: 1px solid #eee3d5; vertical-align: top; }
+.tabela th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--cinza); }
+.tabela .acoes-admin { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  .menu {
+    position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--carvao);
+    max-height: 0; overflow: hidden; transition: max-height .3s;
+  }
+  .menu.aberto { max-height: 420px; padding-bottom: 1rem; }
+  .menu li { width: 100%; text-align: center; padding: .7rem 0; }
+  .dividido, .local, .area-cliente { grid-template-columns: 1fr; }
+  .form .linha { grid-template-columns: 1fr; }
+  .secao { padding: 3.5rem 0; }
+}

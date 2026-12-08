@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Painel admin | Brasa & Brioche</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="logo">Brasa <span>&</span> Brioche <small style="font-size:.6em;color:var(--cinza)">admin</small></a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <ul class="menu">
+        <li><a href="index.html">Ver site</a></li>
+        <li><a href="reserva.html">Área do cliente</a></li>
+        <li><button id="sair" class="btn btn-primario btn-pequeno escondido">Sair</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <div class="container">
+
+      <!-- Login -->
+      <section id="tela-login" class="escondido">
+        <div class="titulo-secao"><small>Acesso restrito</small><h2>Painel do restaurante</h2></div>
+        <div class="painel auth">
+          <form id="form-login" class="form">
+            <label>E-mail <input name="email" type="email" required autocomplete="email"></label>
+            <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+            <div class="alerta escondido" role="alert"></div>
+            <button class="btn btn-ketchup" type="submit">Entrar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Logado, mas sem permissão -->
+      <section id="tela-negado" class="escondido">
+        <div class="painel auth" style="text-align:center">
+          <h2>Acesso restrito</h2>
+          <p>Sua conta não tem permissão de administrador.</p>
+        </div>
+      </section>
+
+      <!-- Painel -->
+      <section id="tela-painel" class="escondido">
+        <div class="saudacao"><h1>Reservas</h1></div>
+
+        <div class="filtros">
+          <label>A partir de
+            <input type="date" id="filtro-data">
+          </label>
+          <label>Status
+            <select id="filtro-status">
+              <option value="">Todos</option>
+              <option value="pendente">Pendentes</option>
+              <option value="confirmada">Confirmadas</option>
+              <option value="cancelada">Canceladas</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="resumo">
+          <div><strong id="total-reservas">0</strong>reservas listadas</div>
+          <div><strong id="total-pendentes">0</strong>aguardando confirmação</div>
+          <div><strong id="total-pessoas">0</strong>pessoas esperadas</div>
+        </div>
+
+        <div class="painel tabela-wrap">
+          <table class="tabela">
+            <thead>
+              <tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Contato</th><th>Pessoas</th><th>Obs.</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

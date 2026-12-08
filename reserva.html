@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservar mesa | Brasa & Brioche</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="aviso">Site fictício criado para estudo. Esta hamburgueria não existe.</div>
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="logo">Brasa <span>&</span> Brioche</a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <ul class="menu">
+        <li><a href="index.html#cardapio">Cardápio</a></li>
+        <li><a href="index.html#delivery">Delivery</a></li>
+        <li><a href="index.html#quem-somos">Quem somos</a></li>
+        <li><a href="index.html#onde-estamos">Onde estamos</a></li>
+        <li><a href="reserva.html" class="btn btn-primario btn-pequeno">Reservar mesa</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <div class="container">
+
+      <!-- Visitante não logado: cadastro / login -->
+      <section id="tela-auth" class="escondido">
+        <div class="titulo-secao">
+          <small>Reservas</small>
+          <h2>Reserve sua mesa</h2>
+          <p>Crie sua conta (ou entre nela) para reservar e acompanhar suas reservas.</p>
+        </div>
+        <div class="painel auth">
+          <div class="abas">
+            <button class="aba ativa" data-form="form-cadastro">Criar conta</button>
+            <button class="aba" data-form="form-login">Já tenho conta</button>
+          </div>
+
+          <form id="form-cadastro" class="form">
+            <label>Nome completo
+              <input name="nome" required minlength="3" autocomplete="name">
+            </label>
+            <label>Telefone / WhatsApp
+              <input name="telefone" type="tel" required placeholder="(11) 91234-5678" autocomplete="tel">
+            </label>
+            <label>E-mail
+              <input name="email" type="email" required autocomplete="email">
+            </label>
+            <label>Senha <span class="dica">mínimo de 6 caracteres</span>
+              <input name="senha" type="password" required minlength="6" autocomplete="new-password">
+            </label>
+            <div class="alerta escondido" role="alert"></div>
+            <button class="btn btn-ketchup" type="submit">Criar conta</button>
+          </form>
+
+          <form id="form-login" class="form escondido">
+            <label>E-mail
+              <input name="email" type="email" required autocomplete="email">
+            </label>
+            <label>Senha
+              <input name="senha" type="password" required autocomplete="current-password">
+            </label>
+            <div class="alerta escondido" role="alert"></div>
+            <button class="btn btn-ketchup" type="submit">Entrar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Cliente logado: nova reserva + minhas reservas -->
+      <section id="tela-cliente" class="escondido">
+        <div class="saudacao">
+          <h1>Olá, <span id="nome-cliente"></span>!</h1>
+          <div class="acoes">
+            <a href="admin.html" id="link-admin" class="btn btn-escuro btn-pequeno escondido">Painel admin</a>
+            <button id="sair" class="btn btn-pequeno" style="border-color:var(--carvao)">Sair</button>
+          </div>
+        </div>
+
+        <div class="area-cliente">
+          <div class="painel">
+            <h2>Nova reserva</h2>
+            <form id="form-reserva" class="form">
+              <div class="linha">
+                <label>Data
+                  <input name="data" type="date" required>
+                </label>
+                <label>Horário
+                  <select name="horario" required></select>
+                </label>
+              </div>
+              <label>Número de pessoas
+                <select name="pessoas" required></select>
+              </label>
+              <label>Observações <span class="dica">opcional (aniversário, cadeirinha, acessibilidade…)</span>
+                <textarea name="observacoes" maxlength="300"></textarea>
+              </label>
+              <p class="dica">Funcionamos de terça a domingo. Reservas das 18h às 22h30.</p>
+              <div class="alerta escondido" role="alert"></div>
+              <button class="btn btn-ketchup" type="submit">Reservar mesa</button>
+            </form>
+          </div>
+
+          <div class="painel">
+            <h2>Minhas reservas</h2>
+            <ul id="minhas-reservas" class="lista-reservas"></ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <a href="index.html" class="logo">Brasa <span>&</span> Brioche</a>
+      <p>© <span class="ano"></span> Brasa & Brioche · Projeto fictício para estudo</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/reserva.js"></script>
+</body>
+</html>
