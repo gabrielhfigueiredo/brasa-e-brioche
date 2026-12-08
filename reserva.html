@@ -44,16 +44,17 @@
 
           <form id="form-cadastro" class="form">
             <label>Nome completo
-              <input name="nome" required minlength="3" autocomplete="name">
+              <input name="nome" required minlength="3" maxlength="100" autocomplete="name">
             </label>
-            <label>Telefone / WhatsApp
-              <input name="telefone" type="tel" required placeholder="(11) 91234-5678" autocomplete="tel">
+            <label>Telefone / WhatsApp <span class="dica">com DDD</span>
+              <input name="telefone" type="tel" required placeholder="(11) 91234-5678" autocomplete="tel"
+                     pattern="[0-9 \(\)\-]{10,20}" title="Digite o telefone com DDD, ex.: (11) 91234-5678">
             </label>
             <label>E-mail
               <input name="email" type="email" required autocomplete="email">
             </label>
-            <label>Senha <span class="dica">mínimo de 6 caracteres</span>
-              <input name="senha" type="password" required minlength="6" autocomplete="new-password">
+            <label>Senha <span class="dica">mínimo de 8 caracteres</span>
+              <input name="senha" type="password" required minlength="8" autocomplete="new-password">
             </label>
             <div class="alerta escondido" role="alert"></div>
             <button class="btn btn-ketchup" type="submit">Criar conta</button>

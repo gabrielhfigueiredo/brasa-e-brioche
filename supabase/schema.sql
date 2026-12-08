@@ -14,7 +14,12 @@ create table public.perfis (
   telefone  text not null,
   email     text not null,
   is_admin  boolean not null default false,
-  criado_em timestamptz not null default now()
+  criado_em timestamptz not null default now(),
+  constraint nome_tamanho check (char_length(nome) between 3 and 100),
+  constraint telefone_valido check (
+    telefone ~ '^[0-9()+ -]{10,20}$'
+    and char_length(regexp_replace(telefone, '[^0-9]', '', 'g')) between 10 and 13
+  )
 );
 
 -- Gatilho: sempre que alguém cria uma conta, cria o perfil automaticamente
@@ -79,8 +84,30 @@ create table public.reservas (
   -- fechado às segundas (isodow 1 = segunda-feira)
   constraint fechado_segunda check (extract(isodow from data) <> 1),
   -- reservas entre 18h00 e 22h30
-  constraint horario_funcionamento check (horario between '18:00' and '22:30')
+  constraint horario_funcionamento check (horario between '18:00' and '22:30'),
+  constraint observacoes_tamanho check (char_length(observacoes) <= 300)
 );
+
+-- No máximo 3 reservas futuras ativas por cliente (evita "inundar" o painel).
+create function public.limitar_reservas()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.reservas
+      where user_id = new.user_id
+        and status <> 'cancelada'
+        and data >= (now() at time zone 'America/Sao_Paulo')::date) >= 3 then
+    raise exception 'limite_reservas: no máximo 3 reservas ativas por cliente';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger antes_de_reservar
+  before insert on public.reservas
+  for each row execute function public.limitar_reservas();
 
 -- =====================================================================
 -- SEGURANÇA (Row Level Security)
@@ -130,6 +157,7 @@ grant select on public.produtos to anon, authenticated;        -- ver o cardápi
 grant select on public.perfis to authenticated;                -- ler o próprio perfil (admin: todos)
 grant select, insert on public.reservas to authenticated;      -- ver e criar reservas
 grant update (status) on public.reservas to authenticated;     -- só a coluna "status" pode mudar
+revoke execute on function public.eh_admin() from public, anon;
 grant execute on function public.eh_admin() to authenticated;
 
 -- =====================================================================
