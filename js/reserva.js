@@ -35,7 +35,7 @@ function traduzirErro(erro) {
   if (msg.includes('limite_reservas')) return 'Você já tem 3 reservas ativas. Cancele uma para fazer outra.';
   if (msg.includes('observacoes_tamanho')) return 'As observações podem ter no máximo 300 caracteres.';
   if (msg.includes('Database error saving new user')) return 'Confira seu nome e o telefone com DDD, ex.: (11) 91234-5678.';
-  if (msg.includes('Password should')) return 'A senha precisa ter pelo menos 8 caracteres.';
+  if (msg.includes('Password should')) return 'A senha precisa ter 8 ou mais caracteres, com letra maiúscula, minúscula, número e símbolo (ex.: !@#).';
   if (msg.includes('row-level security')) return 'Não foi possível salvar: verifique se a data não está no passado.';
   if (msg.toLowerCase().includes('rate limit')) return 'Muitas tentativas seguidas. Aguarde um minuto e tente de novo.';
   return 'Algo deu errado. Tente novamente.';
