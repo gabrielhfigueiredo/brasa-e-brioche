@@ -41,6 +41,19 @@ function traduzirErro(erro) {
   return 'Algo deu errado. Tente novamente.';
 }
 
+/* ------------ Link de confirmação com erro ------------ */
+// Se o link do e-mail falhar, o Supabase volta para cá com o erro no endereço,
+// ex.: reserva.html#error=access_denied&error_code=otp_expired
+const erroLink = new URLSearchParams(location.hash.slice(1) || location.search);
+if (erroLink.get('error')) {
+  const aviso = document.getElementById('aviso-link');
+  aviso.textContent = erroLink.get('error_code') === 'otp_expired'
+    ? 'Esse link de confirmação expirou ou já foi usado. Se a sua conta ainda não foi confirmada, faça o cadastro de novo com o mesmo e-mail para receber um link novo.'
+    : 'Não foi possível confirmar seu e-mail por esse link. Tente fazer o cadastro de novo com o mesmo e-mail.';
+  aviso.classList.remove('escondido');
+  history.replaceState(null, '', location.pathname); // limpa o erro do endereço
+}
+
 /* ------------ Opções do formulário de reserva ------------ */
 const selectHorario = formReserva.horario;
 for (let min = 18 * 60; min <= 22 * 60 + 30; min += 30) {
